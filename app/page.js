@@ -16,7 +16,7 @@ export default async function HomePage() {
 
             <div className="hero-actions">
               <a className="btn btn-primary magnetic" href="#projects">View Projects</a>
-              <a className="btn btn-ghost magnetic" href="/resume_hirtik_kumar.pdf" target="_blank" rel="noopener">
+              <a className="btn btn-ghost magnetic" href="/resume_hirtik_kumar.pdf?v=2" target="_blank" rel="noopener">
                 <i className="fa-solid fa-download"></i> Résumé
               </a>
             </div>
@@ -103,7 +103,7 @@ export default async function HomePage() {
                 <li><span>Stack</span> React · Node.js · Express · MongoDB</li>
                 <li><span>Education</span> BS Computer Science</li>
                 <li><span>Now</span> Deepening React patterns &amp; REST API design</li>
-                <li><span>Status</span> <span className="status-dot"></span>Open for Projects · Freelancer</li>
+                <li><span>Status</span> <span className="status-value"><span className="status-dot"></span>Open for Projects · Freelancer</span></li>
               </ul>
             </div>
           </div>
@@ -296,9 +296,9 @@ export default async function HomePage() {
           <div className="exp-timeline">
             <div className="exp-row">
               <div className="exp-card">
-                <p className="exp-title"><i className="fa-solid fa-mobile-screen-button"></i> React Native Developer — Gitrex Technologies Inc.</p>
-                <p className="exp-meta">Internship <span>·</span> Currently ongoing <span>·</span> Islamabad, Pakistan</p>
-                <p className="exp-desc">Currently interning as a React Native developer, building cross-platform mobile apps and applying my full-stack fundamentals to real app-development work.</p>
+                <p className="exp-title"><i className="fa-solid fa-laptop-code"></i> Software Engineer — Gitrex Technologies Inc.</p>
+                <p className="exp-meta">Full-time Job <span>·</span> Currently ongoing <span>·</span> Islamabad, Pakistan</p>
+                <p className="exp-desc">Currently working as a Software Engineer, building full-stack web and mobile applications and contributing to real-world production software.</p>
                 <span className="exp-badge">In Progress</span>
               </div>
               <div className="exp-spacer"></div>
@@ -319,26 +319,6 @@ export default async function HomePage() {
                 <p className="exp-title"><i className="fa-brands fa-wordpress"></i> WordPress Developer — Morosoft Technologies</p>
                 <p className="exp-meta">Internship <span>·</span> Jul 2024 – Aug 2024 <span>·</span> Rawalpindi, Pakistan</p>
                 <p className="exp-desc">Built and customized WordPress websites — worked with themes and plugins, optimized performance, managed security, and troubleshot real client issues.</p>
-                <span className="exp-badge">2 months</span>
-              </div>
-              <div className="exp-spacer"></div>
-            </div>
-
-            <div className="exp-row right-side amber">
-              <div className="exp-spacer"></div>
-              <div className="exp-card">
-                <p className="exp-title"><i className="fa-solid fa-graduation-cap"></i> Full-Stack Web Development — NAVTTC</p>
-                <p className="exp-meta">Course <span>·</span> Feb 2024 – May 2024 <span>·</span> Islamabad, Pakistan</p>
-                <p className="exp-desc">Completed a full stack web development course under the National Vocational and Technical Training Commission — HTML, CSS, JavaScript, Bootstrap and React.js on the front end, Node.js with MongoDB and MySQL on the back end.</p>
-                <span className="exp-badge">3 months</span>
-              </div>
-            </div>
-
-            <div className="exp-row">
-              <div className="exp-card">
-                <p className="exp-title"><i className="fa-solid fa-graduation-cap"></i> Web Development — Sina Institute of Networks &amp; Aesthetics</p>
-                <p className="exp-meta">Course <span>·</span> Jul 2023 – Aug 2023 <span>·</span> Islamabad, Pakistan</p>
-                <p className="exp-desc">Built a responsive front-end project using HTML, CSS and JavaScript — my first real focus on clean design and user interactivity.</p>
                 <span className="exp-badge">2 months</span>
               </div>
               <div className="exp-spacer"></div>

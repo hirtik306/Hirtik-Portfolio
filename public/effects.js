@@ -26,23 +26,28 @@ function initPortfolioEffects() {
     }
     typeNext();
 
-    setTimeout(() => { fill.style.width = "40%"; }, 500);
-    setTimeout(() => { fill.style.width = "75%"; }, 1300);
-    setTimeout(() => { fill.style.width = "100%"; }, 2000);
+    setTimeout(() => { fill.style.width = "40%"; }, 400);
+    setTimeout(() => { fill.style.width = "75%"; }, 1100);
+    setTimeout(() => { fill.style.width = "100%"; }, 1700);
 
-    window.addEventListener("load", () => {
-      setTimeout(() => {
-        pre.classList.add("hide");
-        document.body.style.overflow = "";
-        setTimeout(() => pre.remove(), 700);
-      }, 2300);
-    });
-
-    document.body.style.overflow = "hidden";
-    setTimeout(() => {
+    let dismissed = false;
+    function dismissPreloader() {
+      if (dismissed) return;
+      dismissed = true;
       pre.classList.add("hide");
-      document.body.style.overflow = "";
-    }, 4500);
+      document.body.style.overflowY = "";
+      setTimeout(() => pre.remove(), 700);
+    }
+
+    document.body.style.overflowY = "hidden";
+    if (document.readyState === "complete") {
+      setTimeout(dismissPreloader, 1900);
+    } else {
+      window.addEventListener("load", () => {
+        setTimeout(dismissPreloader, 1900);
+      }, { once: true });
+    }
+    setTimeout(dismissPreloader, 3500);
   })();
 
   // ---------- Scroll progress bar ----------
@@ -59,7 +64,7 @@ function initPortfolioEffects() {
 
   // ---------- Custom cursor ----------
   (function customCursor() {
-    if (window.matchMedia("(pointer: coarse)").matches) return;
+    if (window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
     const dot = document.getElementById("cursorDot");
     const ring = document.getElementById("cursorRing");
     if (!dot || !ring) return;
@@ -95,11 +100,16 @@ function initPortfolioEffects() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     const hero = canvas.parentElement;
-    let w, h, points;
+    let w = 0, h = 0, prevW = 0, prevH = 0, points = [];
 
     function resize() {
-      w = canvas.width = hero.offsetWidth;
-      h = canvas.height = hero.offsetHeight;
+      const nextW = hero.offsetWidth;
+      const nextH = hero.offsetHeight;
+      if (nextW === prevW && Math.abs(nextH - prevH) < 140) return;
+      prevW = nextW;
+      prevH = nextH;
+      w = canvas.width = nextW;
+      h = canvas.height = nextH;
       const count = Math.min(60, Math.floor((w * h) / 22000));
       points = Array.from({ length: count }, () => ({
         x: Math.random() * w,
@@ -143,34 +153,88 @@ function initPortfolioEffects() {
     window.addEventListener("resize", resize);
   })();
 
-  // ---------- Magnetic buttons ----------
+  const supportsHover = window.matchMedia("(hover: hover)").matches;
+
+  // ---------- Magnetic buttons (mouse + touch feedback) ----------
   document.querySelectorAll(".magnetic").forEach(btn => {
-    btn.addEventListener("mousemove", (e) => {
-      const rect = btn.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      btn.style.transform = `translate(${x * 0.25}px, ${y * 0.35}px)`;
-    });
-    btn.addEventListener("mouseleave", () => {
-      btn.style.transform = "translate(0, 0)";
-    });
+    if (supportsHover) {
+      btn.addEventListener("mousemove", (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate(${x * 0.25}px, ${y * 0.35}px)`;
+      });
+      btn.addEventListener("mouseleave", () => {
+        btn.style.transform = "";
+      });
+    }
   });
 
-  // ---------- Project card 3D tilt ----------
+  // ---------- Project card 3D tilt + glow (mouse + touch) ----------
   document.querySelectorAll(".tilt-card").forEach(card => {
-    card.addEventListener("mousemove", (e) => {
+    let tiltResetTimer = null;
+
+    if (supportsHover) {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rotateX = ((y / rect.height) - 0.5) * -8;
+        const rotateY = ((x / rect.width) - 0.5) * 8;
+        card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+        card.style.setProperty("--mx", x + "px");
+        card.style.setProperty("--my", y + "px");
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
+    }
+
+    const applyTouchTilt = (touch) => {
+      if (!touch) return;
       const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
+      const x = Math.max(0, Math.min(rect.width, touch.clientX - rect.left));
+      const y = Math.max(0, Math.min(rect.height, touch.clientY - rect.top));
       const rotateX = ((y / rect.height) - 0.5) * -8;
       const rotateY = ((x / rect.width) - 0.5) * 8;
+      card.classList.add("touch-active");
       card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
       card.style.setProperty("--mx", x + "px");
       card.style.setProperty("--my", y + "px");
-    });
-    card.addEventListener("mouseleave", () => {
-      card.style.transform = "perspective(800px) rotateX(0) rotateY(0) translateY(0)";
-    });
+    };
+
+    const scheduleTiltReset = () => {
+      clearTimeout(tiltResetTimer);
+      tiltResetTimer = setTimeout(() => {
+        card.style.transform = "";
+        card.classList.remove("touch-active");
+      }, 280);
+    };
+
+    card.addEventListener("touchstart", (e) => {
+      clearTimeout(tiltResetTimer);
+      applyTouchTilt(e.touches[0]);
+    }, { passive: true });
+    card.addEventListener("touchmove", (e) => {
+      applyTouchTilt(e.touches[0]);
+    }, { passive: true });
+    card.addEventListener("touchend", scheduleTiltReset, { passive: true });
+    card.addEventListener("touchcancel", scheduleTiltReset, { passive: true });
+  });
+
+  // ---------- Tactile touch animations on cards, buttons & links ----------
+  document.querySelectorAll(".btn, .process-card, .skill-card, .service-card, .pcard, .exp-card, .info-row, .project-links a").forEach(el => {
+    let tapTimer = null;
+    el.addEventListener("touchstart", () => {
+      clearTimeout(tapTimer);
+      el.classList.add("touch-active");
+    }, { passive: true });
+    const release = () => {
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => el.classList.remove("touch-active"), 380);
+    };
+    el.addEventListener("touchend", release, { passive: true });
+    el.addEventListener("touchcancel", release, { passive: true });
   });
 
   // ---------- Stats counter ----------
@@ -255,8 +319,64 @@ function initPortfolioEffects() {
         revealObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.15 });
-  revealEls.forEach(el => revealObserver.observe(el));
+  }, { threshold: 0.01, rootMargin: "0px 0px -30px 0px" });
+  revealEls.forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight) {
+      el.classList.add("in-view");
+    } else {
+      revealObserver.observe(el);
+    }
+  });
+
+  // ---------- Staggered card entrance ----------
+  const staggerEls = document.querySelectorAll(".process-card, .service-card, .project, .pcard, .exp-card, .skill-card");
+  const staggerObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        el.classList.add("card-in");
+        staggerObserver.unobserve(el);
+        const delayMs = parseInt(el.style.getPropertyValue("--stagger-delay") || "0", 10);
+        setTimeout(() => {
+          el.classList.remove("stagger-item", "card-in");
+          el.style.removeProperty("--stagger-delay");
+        }, 620 + delayMs);
+      }
+    });
+  }, { threshold: 0.05, rootMargin: "0px 0px -15px 0px" });
+
+  staggerEls.forEach((el, idx) => {
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    const delay = (idx % 4) * 65;
+    el.style.setProperty("--stagger-delay", delay + "ms");
+    el.classList.add("stagger-item");
+    staggerObserver.observe(el);
+  });
+
+  // ---------- Responsive scroll spotlight (.in-focus) for mobile & touch ----------
+  const focusCards = document.querySelectorAll(".process-card, .service-card, .project, .pcard, .exp-card");
+  const isMobileSpotlight = () => !supportsHover || window.innerWidth <= 960;
+  const focusObserver = new IntersectionObserver((entries) => {
+    if (!isMobileSpotlight()) return;
+    entries.forEach(entry => {
+      const el = entry.target;
+      if (entry.isIntersecting) {
+        if (el.classList.contains("tilt-card")) {
+          el.style.setProperty("--mx", "50%");
+          el.style.setProperty("--my", "38%");
+        }
+        el.classList.add("in-focus");
+      } else {
+        el.classList.remove("in-focus");
+      }
+    });
+  }, { threshold: 0.2, rootMargin: "-26% 0px -34% 0px" });
+  focusCards.forEach(card => focusObserver.observe(card));
+  window.addEventListener("resize", () => {
+    if (!isMobileSpotlight()) {
+      focusCards.forEach(card => card.classList.remove("in-focus"));
+    }
+  });
 
   // ---------- Active nav tab on scroll ----------
   const sections = document.querySelectorAll("section[id]");
@@ -266,24 +386,50 @@ function initPortfolioEffects() {
       if (entry.isIntersecting) {
         const id = entry.target.getAttribute("id");
         tabs.forEach(tab => {
-          tab.classList.toggle("active", tab.getAttribute("href") === "#" + id);
+          const href = tab.getAttribute("href");
+          tab.classList.toggle("active", href === "#" + id || href === "/#" + id);
         });
       }
     });
-  }, { threshold: 0.5, rootMargin: "-80px 0px -50% 0px" });
+  }, { threshold: 0, rootMargin: "-35% 0px -55% 0px" });
   sections.forEach(sec => navObserver.observe(sec));
 
   // ---------- Mobile nav toggle ----------
   const navToggle = document.getElementById("navToggle");
   const navTabs = document.getElementById("navTabs");
   if (navToggle && navTabs) {
+    const closeMenu = () => {
+      navTabs.classList.remove("open");
+      navToggle.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+    };
+
     navToggle.addEventListener("click", () => {
-      navTabs.classList.toggle("open");
+      const isOpen = navTabs.classList.toggle("open");
+      navToggle.classList.toggle("open", isOpen);
+      navToggle.setAttribute("aria-expanded", String(isOpen));
     });
+
     tabs.forEach(tab => {
-      tab.addEventListener("click", () => {
-        navTabs.classList.remove("open");
-      });
+      tab.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (navTabs.classList.contains("open") && !e.target.closest("nav")) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && navTabs.classList.contains("open")) {
+        closeMenu();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 960 && navTabs.classList.contains("open")) {
+        closeMenu();
+      }
     });
   }
 

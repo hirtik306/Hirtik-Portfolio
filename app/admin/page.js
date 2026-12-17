@@ -98,25 +98,31 @@ export default function AdminPage() {
   if (!authed) {
     return (
       <section className="allwork-hero">
-        <div className="wrap" style={{ maxWidth: 420 }}>
+        <div className="wrap" style={{ maxWidth: 440 }}>
           <p className="section-tag">~/portfolio/admin</p>
           <h1>Admin Login</h1>
-          <form onSubmit={login} className="contact-form" style={{ marginTop: 24 }}>
-            <label htmlFor="admin-pw">password</label>
-            <input
-              id="admin-pw"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="admin password"
-              required
-              autoComplete="off"
-            />
-            <button type="submit" className="btn btn-primary" style={{ marginTop: 12 }}>
-              $ login()
-            </button>
-            {loginError && <p className="form-status err">{loginError}</p>}
-          </form>
+          <div className="terminal-card" style={{ marginTop: 24 }}>
+            <div className="window-bar">
+              <span className="dot red"></span><span className="dot amber"></span><span className="dot green"></span>
+              <span className="window-title">admin-auth</span>
+            </div>
+            <form onSubmit={login} className="contact-form">
+              <label htmlFor="admin-pw">password</label>
+              <input
+                id="admin-pw"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="admin password"
+                required
+                autoComplete="off"
+              />
+              <button type="submit" className="btn btn-primary" style={{ marginTop: 12 }}>
+                $ login()
+              </button>
+              {loginError && <p className="form-status err">{loginError}</p>}
+            </form>
+          </div>
         </div>
       </section>
     );
@@ -185,7 +191,7 @@ export default function AdminPage() {
                     <div className="pcard-cover"><img src={p.image} alt={p.title} loading="lazy" /></div>
                     <div className="pcard-top"><h3>{p.title}</h3></div>
                     <p>{p.description}</p>
-                    <button className="btn btn-ghost" onClick={() => deleteProject(p.id)} style={{ marginTop: 8 }}>
+                    <button className="btn btn-ghost" onClick={() => deleteProject(p.id)} style={{ margin: "8px 20px 0" }}>
                       delete
                     </button>
                   </div>

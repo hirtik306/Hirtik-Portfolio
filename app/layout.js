@@ -8,6 +8,11 @@ export const metadata = {
   icons: { icon: "/hirtik-avatar.png" },
 };
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
@@ -46,7 +51,7 @@ export default function RootLayout({ children }) {
               <img src="/hirtik-avatar.png" alt="Hirtik Kumar" className="brand-avatar" />
               Hirtik Kumar
             </a>
-            <button className="nav-toggle" id="navToggle" aria-label="Toggle menu">
+            <button className="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navTabs">
               <span className="bar"></span>
               <span className="bar"></span>
               <span className="bar"></span>
