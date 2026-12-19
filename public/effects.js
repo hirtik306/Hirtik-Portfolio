@@ -30,14 +30,14 @@ function initPortfolioEffects() {
       if (i <= message.length) {
         typedEl.textContent = message.slice(0, i);
         i++;
-        setTimeout(typeNext, 45);
+        setTimeout(typeNext, 55);
       }
     }
     typeNext();
 
-    setTimeout(() => { fill.style.width = "40%"; }, 400);
-    setTimeout(() => { fill.style.width = "75%"; }, 1100);
-    setTimeout(() => { fill.style.width = "100%"; }, 1700);
+    setTimeout(() => { fill.style.width = "40%"; }, 600);
+    setTimeout(() => { fill.style.width = "75%"; }, 1500);
+    setTimeout(() => { fill.style.width = "100%"; }, 2400);
 
     let dismissed = false;
     function dismissPreloader() {
@@ -50,13 +50,13 @@ function initPortfolioEffects() {
 
     document.body.style.overflowY = "hidden";
     if (document.readyState === "complete") {
-      setTimeout(dismissPreloader, 1900);
+      setTimeout(dismissPreloader, 2800);
     } else {
       window.addEventListener("load", () => {
-        setTimeout(dismissPreloader, 1900);
+        setTimeout(dismissPreloader, 2800);
       }, { once: true });
     }
-    setTimeout(dismissPreloader, 3500);
+    setTimeout(dismissPreloader, 4500);
   })();
 
   // ---------- Scroll progress bar ----------
