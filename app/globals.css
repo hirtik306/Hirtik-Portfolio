@@ -2303,6 +2303,34 @@ body.cursor-ready .cursor-ring{
   line-height: 1.6;
 }
 
+.exp-list{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.exp-list li{
+  position: relative;
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: var(--text-dim);
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+
+.exp-list li:last-child{ margin-bottom: 0; }
+
+.exp-list li::before{
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--teal);
+}
+
+.exp-row.violet .exp-list li::before{ color: var(--violet); }
+.exp-row.rose .exp-list li::before{ color: var(--rose); }
+.exp-row.amber .exp-list li::before{ color: var(--amber); }
+
 .exp-badge{
   display: inline-block;
   margin-top: 12px;
@@ -2406,6 +2434,7 @@ body.cursor-ready .cursor-ring{
   .exp-dot{ left: 10px; }
   .exp-card{ padding: 16px 15px; }
   .exp-title{ font-size: 14.5px; }
+  .exp-list li{ font-size: 13px; padding-left: 16px; }
   .timeline{ padding-left: 18px; margin-top: 32px; }
   .timeline-dot{ left: -23px; }
   .faq-question{ padding: 15px 16px; font-size: 14px; }

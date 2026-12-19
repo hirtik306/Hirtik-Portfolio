@@ -82,27 +82,27 @@ export default async function HomePage() {
                 <i className="fa-brands fa-node float-icon fi-node"></i>
                 <img src="/hirtik-about.png" alt="Hirtik Kumar" className="about-cutout" />
                 <div className="about-badge">
-                  <p className="about-badge-title">Freelancer &amp; Student</p>
-                  <p className="about-badge-sub">BS Computer Science · 3+ yrs learning</p>
+                  <p className="about-badge-title">Software Engineer &amp; Freelancer</p>
+                  <p className="about-badge-sub">Final-Year BSCS · SZABIST University</p>
                 </div>
               </div>
             </div>
             <div className="about-text">
               <p>
-                I'm a Computer Science student who enjoys turning ideas into working software —
-                from the first line of markup to the API call that makes it feel alive.
-                I care about interfaces that are clean, fast, and actually pleasant to use.
+                Software Engineer at Gitrex Technologies with hands-on experience developing cross-platform mobile applications for
+                iOS and Android using React Native. Final-year BSCS student at SZABIST University with practical experience in
+                mobile and full-stack web development using JavaScript, React, Next.js, Node.js, and modern database technologies.
               </p>
               <p>
-                Most of my time goes into the JavaScript ecosystem: building interactive UIs with React,
-                wiring up backends with Node.js and Express, and modeling data with MongoDB. I'm still
-                learning every day, and I like it that way.
+                Skilled in building responsive user interfaces, developing application features, integrating APIs, and troubleshooting
+                software issues. Passionate about creating scalable, reliable, and user-focused applications while continuously growing as
+                a software engineer.
               </p>
               <ul className="about-facts">
-                <li><span>Focus</span> Full-stack web development</li>
-                <li><span>Stack</span> React · Node.js · Express · MongoDB</li>
-                <li><span>Education</span> BS Computer Science</li>
-                <li><span>Now</span> Deepening React patterns &amp; REST API design</li>
+                <li><span>Focus</span> Mobile &amp; Full-Stack Web Development</li>
+                <li><span>Stack</span> React Native · React · Next.js · Node.js · MongoDB · Supabase</li>
+                <li><span>Education</span> BS Computer Science — SZABIST University</li>
+                <li><span>Now</span> Software Engineer @ Gitrex Technologies (iOS &amp; Android)</li>
                 <li><span>Status</span> <span className="status-value"><span className="status-dot"></span>Open for Projects · Freelancer</span></li>
               </ul>
             </div>
@@ -291,14 +291,18 @@ export default async function HomePage() {
         <div className="wrap">
           <p className="section-tag">~/portfolio/experience</p>
           <h2>Experience &amp; Achievements</h2>
-          <p className="process-lead">Internships, courses and hands-on work that got me here.</p>
+          <p className="process-lead">Roles, internships and hands-on work that got me here.</p>
 
           <div className="exp-timeline">
             <div className="exp-row">
               <div className="exp-card">
-                <p className="exp-title"><i className="fa-solid fa-laptop-code"></i> Software Engineer — Gitrex Technologies Inc.</p>
-                <p className="exp-meta">Full-time Job <span>·</span> Currently ongoing <span>·</span> Islamabad, Pakistan</p>
-                <p className="exp-desc">Currently working as a Software Engineer, building full-stack web and mobile applications and contributing to real-world production software.</p>
+                <p className="exp-title"><i className="fa-solid fa-laptop-code"></i> Software Engineer — Gitrex Technologies Inc</p>
+                <p className="exp-meta">Full-time Job <span>·</span> Nov '26 – Present <span>·</span> Islamabad, Pakistan</p>
+                <ul className="exp-list">
+                  <li>Develop and maintain cross-platform mobile applications for iOS and Android using React Native.</li>
+                  <li>Build and refine app screens, reusable UI components, and user-facing features based on product requirements.</li>
+                  <li>Collaborate with the team to troubleshoot issues, improve application stability, and deliver ongoing updates.</li>
+                </ul>
                 <span className="exp-badge">In Progress</span>
               </div>
               <div className="exp-spacer"></div>
@@ -307,18 +311,28 @@ export default async function HomePage() {
             <div className="exp-row right-side violet">
               <div className="exp-spacer"></div>
               <div className="exp-card">
-                <p className="exp-title"><i className="fa-solid fa-code"></i> Frontend Developer — HA Technologies (Pvt) Ltd</p>
-                <p className="exp-meta">Internship <span>·</span> Jul 2025 – Aug 2025 <span>·</span> Islamabad, Pakistan</p>
-                <p className="exp-desc">Worked primarily on front-end development — building and refining web interfaces with HTML, CSS and JavaScript in a professional team environment.</p>
+                <p className="exp-title"><i className="fa-solid fa-code"></i> Full-Stack Developer Intern — HA Technologies</p>
+                <p className="exp-meta">Internship <span>·</span> Jul '25 – Aug '25 <span>·</span> Islamabad, Pakistan</p>
+                <ul className="exp-list">
+                  <li>Developed responsive web interfaces using HTML5, CSS3, JavaScript, and React.</li>
+                  <li>Worked with frontend components, UI layouts, and website functionality to improve user experience.</li>
+                  <li>Gained exposure to backend development using Node.js, Express.js, and MongoDB.</li>
+                  <li>Explored full-stack development concepts, including REST APIs, server-side logic, and database integration.</li>
+                </ul>
                 <span className="exp-badge">2 months</span>
               </div>
             </div>
 
             <div className="exp-row rose">
               <div className="exp-card">
-                <p className="exp-title"><i className="fa-brands fa-wordpress"></i> WordPress Developer — Morosoft Technologies</p>
-                <p className="exp-meta">Internship <span>·</span> Jul 2024 – Aug 2024 <span>·</span> Rawalpindi, Pakistan</p>
-                <p className="exp-desc">Built and customized WordPress websites — worked with themes and plugins, optimized performance, managed security, and troubleshot real client issues.</p>
+                <p className="exp-title"><i className="fa-brands fa-wordpress"></i> WordPress Developer Intern — Morosoft Technologies</p>
+                <p className="exp-meta">Internship <span>·</span> Jul '24 – Aug '24 <span>·</span> Rawalpindi, Pakistan</p>
+                <ul className="exp-list">
+                  <li>Developed and customized WordPress websites using themes, plugins, and web technologies.</li>
+                  <li>Worked on website responsiveness, performance optimization, and troubleshooting.</li>
+                  <li>Assisted with website maintenance, SEO improvements, and e-commerce functionality.</li>
+                  <li>Improved website usability and user experience through frontend customization and design enhancements.</li>
+                </ul>
                 <span className="exp-badge">2 months</span>
               </div>
               <div className="exp-spacer"></div>
