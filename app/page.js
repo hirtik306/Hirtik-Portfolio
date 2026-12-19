@@ -28,7 +28,7 @@ export default async function HomePage() {
 
             <div className="hero-meta">
               <span><i className="fa-solid fa-laptop-code"></i> Software Engineer @ Gitrex</span>
-              <span><i className="fa-solid fa-earth-americas"></i> Remote Ready · Islamabad (UTC+5)</span>
+              <span><i className="fa-solid fa-earth-americas"></i> Remote Worldwide · US &amp; PK Hours</span>
               <span><i className="fa-solid fa-briefcase"></i> Open for Remote &amp; Freelance</span>
             </div>
           </div>
@@ -45,6 +45,7 @@ export default async function HomePage() {
 <span className="code-line"><span className="tok-key">  focus:</span> <span className="tok-punc">[</span><span className="tok-str">'React Native (iOS &amp; Android)'</span><span className="tok-punc">,</span> <span className="tok-str">'Full-Stack Web'</span><span className="tok-punc">]</span><span className="tok-punc">,</span></span>
 <span className="code-line"><span className="tok-key">  stack:</span> <span className="tok-punc">[</span><span className="tok-str">'Next.js'</span><span className="tok-punc">,</span> <span className="tok-str">'React'</span><span className="tok-punc">,</span> <span className="tok-str">'Node.js'</span><span className="tok-punc">,</span> <span className="tok-str">'Supabase'</span><span className="tok-punc">,</span> <span className="tok-str">'MongoDB'</span><span className="tok-punc">]</span><span className="tok-punc">,</span></span>
 <span className="code-line"><span className="tok-key">  aiWorkflow:</span> <span className="tok-punc">[</span><span className="tok-str">'Cursor'</span><span className="tok-punc">,</span> <span className="tok-str">'Antigravity'</span><span className="tok-punc">,</span> <span className="tok-str">'Claude'</span><span className="tok-punc">]</span><span className="tok-punc">,</span></span>
+<span className="code-line"><span className="tok-key">  timezones:</span> <span className="tok-punc">[</span><span className="tok-str">'US (Flexible)'</span><span className="tok-punc">,</span> <span className="tok-str">'EU / UK'</span><span className="tok-punc">,</span> <span className="tok-str">'PK (UTC+5)'</span><span className="tok-punc">]</span><span className="tok-punc">,</span></span>
 <span className="code-line"><span className="tok-key">  availableFor:</span> <span className="tok-punc">[</span><span className="tok-str">'Remote Roles'</span><span className="tok-punc">,</span> <span className="tok-str">'Client Projects'</span><span className="tok-punc">]</span><span className="tok-punc">,</span></span>
 <span className="code-line"><span className="tok-key">  status:</span> <span className="tok-fn">getStatus</span><span className="tok-punc">()</span></span>
 <span className="code-line"><span className="tok-punc">{"}"};</span></span>
@@ -370,8 +371,8 @@ export default async function HomePage() {
               <div className="faq-answer"><p>Yes. I build cross-platform iOS &amp; Android apps using React Native and Expo, as well as full-stack web apps using Next.js, React, Node.js, Express, MongoDB, Supabase, and Firebase — plus Shopify &amp; WordPress storefronts.</p></div>
             </div>
             <div className="faq-item">
-              <button className="faq-question"><span>What's your usual turnaround time &amp; communication style?</span><i className="fa-solid fa-chevron-down"></i></button>
-              <div className="faq-answer"><p>Clear milestones, regular demos, and fast replies (typically within 24 hours, UTC+5). Small features ship in days, full MVPs in weeks with realistic timelines agreed up front.</p></div>
+              <button className="faq-question"><span>What's your usual turnaround time &amp; time zone availability?</span><i className="fa-solid fa-chevron-down"></i></button>
+              <div className="faq-answer"><p>Clear milestones, regular demos, and fast replies (usually within 24 hours). I work flexibly across US, UK/EU, and Pakistan time zones — small features ship in days, full MVPs in weeks.</p></div>
             </div>
             <div className="faq-item">
               <button className="faq-question"><span>How do you use AI tools in your development workflow?</span><i className="fa-solid fa-chevron-down"></i></button>
@@ -386,7 +387,7 @@ export default async function HomePage() {
           <p className="section-tag">~/portfolio/contact</p>
           <h2>Let's Build Something</h2>
           <p className="process-lead">
-            <span className="status-dot"></span> Open for remote software engineering roles, freelance projects &amp; collaborations — I usually reply within 24 hours.
+            <span className="status-dot"></span> Open for remote full-time roles &amp; freelance projects — flexible across US, EU &amp; PK hours, usually reply within 24 hours.
           </p>
           <div className="contact-grid">
             <div className="info-card">

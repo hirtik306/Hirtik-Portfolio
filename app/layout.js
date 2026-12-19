@@ -1,11 +1,118 @@
 import "./globals.css";
 import Script from "next/script";
+import { getSiteUrl } from "@/lib/siteUrl";
+
+const siteUrl = getSiteUrl();
 
 export const metadata = {
-  title: "Hirtik Kumar — Software Engineer | React Native & Full-Stack Developer",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Hirtik Kumar — Software Engineer | React Native & Full-Stack Developer",
+    template: "%s | Hirtik Kumar",
+  },
   description:
-    "Portfolio of Hirtik Kumar — Software Engineer building cross-platform mobile apps (React Native) and full-stack web applications (Next.js, React, Node.js, MongoDB, Supabase). Open for remote roles and client projects.",
+    "Hire Hirtik Kumar — Software Engineer building cross-platform mobile apps (React Native iOS & Android) and full-stack web apps (Next.js, React, Node.js, MongoDB, Supabase, Shopify, WordPress). Flexible across US & Pakistan hours for remote roles and freelance projects.",
+  keywords: [
+    "Hirtik Kumar",
+    "Software Engineer",
+    "React Native Developer",
+    "Full-Stack Web Developer",
+    "Next.js Developer",
+    "React Developer",
+    "Node.js Developer",
+    "Supabase Developer",
+    "MongoDB Developer",
+    "Freelance Software Developer",
+    "Remote Software Engineer",
+    "Mobile App Developer",
+    "Shopify Developer",
+    "WordPress Developer",
+    "AI Automation Developer",
+    "Islamabad Software Engineer",
+  ],
+  authors: [{ name: "Hirtik Kumar" }],
+  creator: "Hirtik Kumar",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: "Hirtik Kumar — Portfolio",
+    title: "Hirtik Kumar — Software Engineer | React Native & Full-Stack Developer",
+    description:
+      "Cross-platform iOS & Android mobile apps and full-stack web applications. Available for remote engineering roles (US & global hours) and freelance client builds.",
+    images: [
+      {
+        url: "/hirtik-avatar.png",
+        width: 800,
+        height: 800,
+        alt: "Hirtik Kumar — Software Engineer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hirtik Kumar — Software Engineer | React Native & Full-Stack Developer",
+    description:
+      "Building React Native mobile apps and Next.js / Node.js / Supabase full-stack web applications. Open for remote roles & client projects.",
+    images: ["/hirtik-avatar.png"],
+  },
   icons: { icon: "/hirtik-avatar.png" },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Hirtik Kumar",
+  url: siteUrl,
+  email: "mailto:hirtikkumar001288@gmail.com",
+  jobTitle: "Software Engineer | React Native & Full-Stack Web Developer",
+  worksFor: {
+    "@type": "Organization",
+    name: "Gitrex Technologies Inc.",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "SZABIST University Islamabad",
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Islamabad",
+    addressCountry: "PK",
+  },
+  knowsAbout: [
+    "React Native",
+    "Next.js",
+    "React.js",
+    "JavaScript",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "Supabase",
+    "Firebase",
+    "REST APIs",
+    "Shopify",
+    "WordPress",
+    "AI Integrations",
+  ],
+  sameAs: [
+    "https://github.com/hirtik306",
+    "https://www.linkedin.com/in/hirtikkumar/",
+    "https://www.upwork.com/freelancers/~01532d07b5ff38115b",
+    "https://www.fiverr.com/hirtikkumar1288",
+  ],
 };
 
 export const viewport = {
@@ -26,6 +133,10 @@ export default function RootLayout({ children }) {
         <link
           rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
       <body>
@@ -71,7 +182,7 @@ export default function RootLayout({ children }) {
           </div>
         </nav>
 
-        {children}
+        <main>{children}</main>
 
         <footer>
           <p>© <span id="year"></span> Hirtik Kumar — built with <span className="accent">&lt;/&gt;</span> and a lot of coffee</p>

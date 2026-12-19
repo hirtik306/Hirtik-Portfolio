@@ -3,8 +3,16 @@ import { getProjects } from "@/lib/getProjects";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "All Projects — Hirtik Kumar",
-  description: "Client projects by Hirtik Kumar — custom web development, WordPress and Shopify builds.",
+  title: "Client Work & Live Deployments",
+  description:
+    "Live client websites and web apps built by Hirtik Kumar — Next.js, React, Node.js, WordPress, and Shopify e-commerce deployments.",
+  alternates: { canonical: "/projects" },
+  openGraph: {
+    title: "Client Work & Live Deployments | Hirtik Kumar",
+    description:
+      "Browse live full-stack web apps, WordPress builds, and Shopify e-commerce stores built for clients by Hirtik Kumar.",
+    url: "/projects",
+  },
 };
 
 const CATEGORY_LABELS = {
