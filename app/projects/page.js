@@ -1,5 +1,7 @@
 import { getProjects } from "@/lib/getProjects";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "All Projects — Hirtik Kumar",
   description: "Client projects by Hirtik Kumar — custom web development, WordPress and Shopify builds.",
@@ -53,7 +55,9 @@ export default async function ProjectsPage() {
             <div className="pgrid">
               {g.items.map((p) => (
                 <div className="pcard" key={p.id}>
-                  <div className="pcard-cover"><img src={p.image} alt={p.title} loading="lazy" /></div>
+                  <div className={`pcard-cover${p.image ? "" : " img-fallback"}`}>
+                    {p.image ? <img src={p.image} alt={p.title} loading="lazy" /> : null}
+                  </div>
                   <div className="pcard-top">
                     <h3>{p.title}</h3>
                     <span className={`pcard-badge ${CATEGORY_BADGE_CLASS[g.key]}`}>{CATEGORY_LABELS[g.key]}</span>

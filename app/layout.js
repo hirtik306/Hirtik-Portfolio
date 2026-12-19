@@ -2,9 +2,9 @@ import "./globals.css";
 import Script from "next/script";
 
 export const metadata = {
-  title: "Hirtik Kumar — Full-Stack Developer",
+  title: "Hirtik Kumar — Software Engineer | React Native & Full-Stack Developer",
   description:
-    "Portfolio of Hirtik Kumar, a full-stack web developer building fast, responsive web applications with React, Node.js, MongoDB and Supabase.",
+    "Portfolio of Hirtik Kumar — Software Engineer building cross-platform mobile apps (React Native) and full-stack web applications (Next.js, React, Node.js, MongoDB, Supabase). Open for remote roles and client projects.",
   icons: { icon: "/hirtik-avatar.png" },
 };
 
@@ -18,6 +18,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"

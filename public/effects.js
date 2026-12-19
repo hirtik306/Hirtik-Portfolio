@@ -14,6 +14,15 @@ function initPortfolioEffects() {
     const typedEl = document.getElementById("loaderTyped");
     const fill = document.getElementById("loaderFill");
     if (!pre || !typedEl || !fill) return;
+
+    try {
+      if (sessionStorage.getItem("portfolio_preloaded")) {
+        pre.remove();
+        return;
+      }
+      sessionStorage.setItem("portfolio_preloaded", "1");
+    } catch {}
+
     const message = "Welcome to Hirtik's Portfolio";
 
     let i = 0;
@@ -270,7 +279,7 @@ function initPortfolioEffects() {
   };
 
   // ---------- Rotating role text (eyebrow) ----------
-  const roles = ["full-stack developer", "react enthusiast", "problem solver", "lifelong learner"];
+  const roles = ["software engineer", "react native developer", "full-stack web developer", "remote & freelance ready"];
   let roleIndex = 0, charIndex = 0, deleting = false;
   const rotateEl = document.getElementById("rotateRole");
   if (rotateEl) {
@@ -523,13 +532,22 @@ function initPortfolioEffects() {
     });
   });
 
+  // ---------- Image fallback guard ----------
+  document.querySelectorAll(".project-banner-img img, .pcard-cover img").forEach(img => {
+    const markFallback = () => {
+      if (img.parentElement) img.parentElement.classList.add("img-fallback");
+    };
+    if (img.complete && img.naturalWidth === 0) markFallback();
+    img.addEventListener("error", markFallback, { once: true });
+  });
+
   // ---------- Make whole project cards clickable ----------
   document.querySelectorAll(".project, .pcard").forEach(card => {
-    const link = card.querySelector(".project-links a.primary") || card.querySelector(".project-links a") || card.querySelector("a.primary");
+    const link = card.querySelector(".project-links a.primary, .project-links a, a.pcard-link, a.primary");
     if (!link) return;
     card.style.cursor = "pointer";
     card.addEventListener("click", (e) => {
-      if (e.target.closest("a")) return;
+      if (e.target.closest("a, button")) return;
       const target = link.getAttribute("target") || "_self";
       window.open(link.href, target, "noopener");
     });

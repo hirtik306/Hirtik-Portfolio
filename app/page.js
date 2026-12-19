@@ -1,5 +1,7 @@
 import { getProjects } from "@/lib/getProjects";
 
+export const dynamic = "force-dynamic";
+
 export default async function HomePage() {
   const allProjects = await getProjects();
   const projects = allProjects.slice(0, 6);
@@ -12,18 +14,22 @@ export default async function HomePage() {
           <div className="hero-text">
             <p className="eyebrow">// <span id="rotateRole"></span><span className="cursor-blink">&nbsp;</span></p>
             <h1>Hi, I'm <span className="accent-name">Hirtik Kumar</span></h1>
-            <p className="hero-sub">I build fast, responsive web apps — from pixel-perfect interfaces to the APIs and databases running underneath them.</p>
+            <p className="hero-sub">Software Engineer building cross-platform mobile apps (iOS &amp; Android) and high-converting full-stack web applications — from clean UI to scalable APIs and production deployment.</p>
 
             <div className="hero-actions">
               <a className="btn btn-primary magnetic" href="#projects">View Projects</a>
+              <a className="btn btn-ghost magnetic" href="#contact">
+                <i className="fa-solid fa-paper-plane"></i> Hire Me
+              </a>
               <a className="btn btn-ghost magnetic" href="/resume_hirtik_kumar.pdf?v=2" target="_blank" rel="noopener">
                 <i className="fa-solid fa-download"></i> Résumé
               </a>
             </div>
 
             <div className="hero-meta">
-              <span><i className="fa-solid fa-graduation-cap"></i> Graduating Soon</span>
-              <span><i className="fa-solid fa-briefcase"></i> Open for Projects &amp; Freelance</span>
+              <span><i className="fa-solid fa-laptop-code"></i> Software Engineer @ Gitrex</span>
+              <span><i className="fa-solid fa-earth-americas"></i> Remote Ready · Islamabad (UTC+5)</span>
+              <span><i className="fa-solid fa-briefcase"></i> Open for Remote &amp; Freelance</span>
             </div>
           </div>
 
@@ -35,10 +41,11 @@ export default async function HomePage() {
             <pre className="code-block"><code>
 <span className="code-line"><span className="tok-kw">const</span> <span className="tok-var">developer</span> <span className="tok-punc">=</span> <span className="tok-punc">{"{"}</span></span>
 <span className="code-line"><span className="tok-key">  name:</span> <span className="tok-str">'Hirtik Kumar'</span><span className="tok-punc">,</span></span>
-<span className="code-line"><span className="tok-key">  role:</span> <span className="tok-str">'Full-Stack Developer'</span><span className="tok-punc">,</span></span>
-<span className="code-line"><span className="tok-key">  stack:</span> <span className="tok-punc">[</span><span className="tok-str">'React'</span><span className="tok-punc">,</span> <span className="tok-str">'React Native'</span><span className="tok-punc">,</span> <span className="tok-str">'Node.js'</span><span className="tok-punc">,</span> <span className="tok-str">'MongoDB'</span><span className="tok-punc">,</span> <span className="tok-str">'Supabase'</span><span className="tok-punc">]</span><span className="tok-punc">,</span></span>
-<span className="code-line"><span className="tok-key">  toolkit:</span> <span className="tok-punc">[</span><span className="tok-str">'Cursor'</span><span className="tok-punc">,</span> <span className="tok-str">'Antigravity'</span><span className="tok-punc">,</span> <span className="tok-str">'VS Code'</span><span className="tok-punc">]</span><span className="tok-punc">,</span></span>
-<span className="code-line"><span className="tok-key">  loves:</span> <span className="tok-str">'clean UI + solid backend'</span><span className="tok-punc">,</span></span>
+<span className="code-line"><span className="tok-key">  role:</span> <span className="tok-str">'Software Engineer'</span><span className="tok-punc">,</span></span>
+<span className="code-line"><span className="tok-key">  focus:</span> <span className="tok-punc">[</span><span className="tok-str">'React Native (iOS &amp; Android)'</span><span className="tok-punc">,</span> <span className="tok-str">'Full-Stack Web'</span><span className="tok-punc">]</span><span className="tok-punc">,</span></span>
+<span className="code-line"><span className="tok-key">  stack:</span> <span className="tok-punc">[</span><span className="tok-str">'Next.js'</span><span className="tok-punc">,</span> <span className="tok-str">'React'</span><span className="tok-punc">,</span> <span className="tok-str">'Node.js'</span><span className="tok-punc">,</span> <span className="tok-str">'Supabase'</span><span className="tok-punc">,</span> <span className="tok-str">'MongoDB'</span><span className="tok-punc">]</span><span className="tok-punc">,</span></span>
+<span className="code-line"><span className="tok-key">  aiWorkflow:</span> <span className="tok-punc">[</span><span className="tok-str">'Cursor'</span><span className="tok-punc">,</span> <span className="tok-str">'Antigravity'</span><span className="tok-punc">,</span> <span className="tok-str">'Claude'</span><span className="tok-punc">]</span><span className="tok-punc">,</span></span>
+<span className="code-line"><span className="tok-key">  availableFor:</span> <span className="tok-punc">[</span><span className="tok-str">'Remote Roles'</span><span className="tok-punc">,</span> <span className="tok-str">'Client Projects'</span><span className="tok-punc">]</span><span className="tok-punc">,</span></span>
 <span className="code-line"><span className="tok-key">  status:</span> <span className="tok-fn">getStatus</span><span className="tok-punc">()</span></span>
 <span className="code-line"><span className="tok-punc">{"}"};</span></span>
 <span className="code-line"><span className="tok-kw">export default</span> <span className="tok-var">developer</span><span className="tok-punc">;</span><span className="final-cursor"></span></span>
@@ -51,19 +58,19 @@ export default async function HomePage() {
         <div className="wrap stats-grid">
           <div className="stat">
             <p className="stat-num" data-target="3" data-suffix="+">0</p>
-            <p className="stat-label">Years Learning to Code</p>
+            <p className="stat-label">Years Building Software</p>
           </div>
           <div className="stat">
             <p className="stat-num" data-target="19" data-suffix="+">0</p>
-            <p className="stat-label">Projects Built</p>
+            <p className="stat-label">Projects Shipped</p>
           </div>
           <div className="stat">
-            <p className="stat-num" data-target="16" data-suffix="+">0</p>
-            <p className="stat-label">Technologies Used</p>
+            <p className="stat-num" data-target="20" data-suffix="+">0</p>
+            <p className="stat-label">Technologies &amp; Tools</p>
           </div>
           <div className="stat">
             <p className="stat-num" data-target="100" data-suffix="%">0</p>
-            <p className="stat-label">Committed to Clean Code</p>
+            <p className="stat-label">Production-Ready Code</p>
           </div>
         </div>
       </section>
@@ -75,8 +82,8 @@ export default async function HomePage() {
           <div className="about-grid">
             <div className="about-photo">
               <div className="about-photo-stage">
-                <i className="fa-brands fa-html5 float-icon fi-html"></i>
-                <i className="fa-brands fa-css3-alt float-icon fi-css"></i>
+                <i className="fa-brands fa-react float-icon fi-react"></i>
+                <i className="fa-solid fa-mobile-screen-button float-icon fi-mobile"></i>
                 <i className="fa-brands fa-js float-icon fi-js"></i>
                 <i className="fa-brands fa-git-alt float-icon fi-git"></i>
                 <i className="fa-brands fa-node float-icon fi-node"></i>
@@ -151,50 +158,55 @@ export default async function HomePage() {
             </div>
             <div className="skills-body">
               <div className="skill-group">
-                <p className="group-label">"frontend":</p>
+                <p className="group-label">"mobile &amp; frontend":</p>
                 <div className="skill-grid">
+                  <div className="skill-card"><div className="skill-card-top"><i className="fa-brands fa-react"></i><span>React Native</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"80%"}}></div></div></div>
+                  <div className="skill-card"><div className="skill-card-top"><i className="fa-brands fa-react"></i><span>React.js</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"80%"}}></div></div></div>
+                  <div className="skill-card"><div className="skill-card-top"><i className="fa-solid fa-layer-group"></i><span>Next.js</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"75%"}}></div></div></div>
+                  <div className="skill-card"><div className="skill-card-top"><i className="fa-brands fa-js"></i><span>JavaScript</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"85%"}}></div></div></div>
                   <div className="skill-card"><div className="skill-card-top"><i className="fa-brands fa-html5"></i><span>HTML5</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"90%"}}></div></div></div>
                   <div className="skill-card"><div className="skill-card-top"><i className="fa-brands fa-css3-alt"></i><span>CSS3</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"85%"}}></div></div></div>
-                  <div className="skill-card"><div className="skill-card-top"><i className="fa-brands fa-js"></i><span>JavaScript</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"80%"}}></div></div></div>
-                  <div className="skill-card"><div className="skill-card-top"><i className="fa-brands fa-react"></i><span>React</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"70%"}}></div></div></div>
-                  <div className="skill-card"><div className="skill-card-top"><i className="fa-brands fa-react"></i><span>React Native</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"55%"}}></div></div></div>
+                  <div className="skill-card"><div className="skill-card-top"><i className="fa-solid fa-mobile-screen-button"></i><span>Expo &amp; EAS</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"75%"}}></div></div></div>
                 </div>
               </div>
               <div className="skill-group">
-                <p className="group-label">"backend":</p>
+                <p className="group-label">"backend &amp; databases":</p>
                 <div className="skill-grid">
-                  <div className="skill-card"><div className="skill-card-top"><i className="fa-brands fa-node"></i><span>Node.js</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"70%"}}></div></div></div>
-                  <div className="skill-card"><div className="skill-card-top"><i className="fa-solid fa-server"></i><span>Express</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"65%"}}></div></div></div>
-                  <div className="skill-card"><div className="skill-card-top"><i className="fa-solid fa-database"></i><span>MongoDB</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"60%"}}></div></div></div>
-                  <div className="skill-card"><div className="skill-card-top"><i className="fa-solid fa-bolt supabase-ic"></i><span>Supabase</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"65%"}}></div></div></div>
+                  <div className="skill-card"><div className="skill-card-top"><i className="fa-brands fa-node"></i><span>Node.js</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"75%"}}></div></div></div>
+                  <div className="skill-card"><div className="skill-card-top"><i className="fa-solid fa-server"></i><span>Express.js</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"70%"}}></div></div></div>
+                  <div className="skill-card"><div className="skill-card-top"><i className="fa-solid fa-plug"></i><span>REST APIs</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"80%"}}></div></div></div>
+                  <div className="skill-card"><div className="skill-card-top"><i className="fa-solid fa-database"></i><span>MongoDB</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"70%"}}></div></div></div>
+                  <div className="skill-card"><div className="skill-card-top"><i className="fa-solid fa-bolt supabase-ic"></i><span>Supabase</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"75%"}}></div></div></div>
+                  <div className="skill-card"><div className="skill-card-top"><i className="fa-solid fa-fire"></i><span>Firebase</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"65%"}}></div></div></div>
                 </div>
               </div>
               <div className="skill-group">
-                <p className="group-label">"tools":</p>
+                <p className="group-label">"cms, tools &amp; deploy":</p>
                 <div className="skill-grid">
-                  <div className="skill-card"><div className="skill-card-top"><i className="fa-brands fa-git-alt"></i><span>Git</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"80%"}}></div></div></div>
-                  <div className="skill-card"><div className="skill-card-top"><i className="fa-brands fa-github"></i><span>GitHub</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"80%"}}></div></div></div>
-                  <div className="skill-card"><div className="skill-card-top"><i className="fa-solid fa-terminal"></i><span>VS Code</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"85%"}}></div></div></div>
-                  <div className="skill-card"><div className="skill-card-top"><i className="fa-brands fa-figma"></i><span>Figma</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"65%"}}></div></div></div>
-                  <div className="skill-card"><div className="skill-card-top"><i className="fa-solid fa-palette"></i><span>Canva</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"70%"}}></div></div></div>
-                  <div className="skill-card"><div className="skill-card-top"><i className="fa-solid fa-cloud-arrow-up"></i><span>Deployment</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"75%"}}></div></div></div>
-                  <div className="skill-card"><div className="skill-card-top"><i className="fa-solid fa-magnifying-glass-chart"></i><span>SEO</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"70%"}}></div></div></div>
+                  <div className="skill-card"><div className="skill-card-top"><i className="fa-brands fa-wordpress"></i><span>WordPress</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"85%"}}></div></div></div>
+                  <div className="skill-card"><div className="skill-card-top"><i className="fa-brands fa-shopify"></i><span>Shopify</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"80%"}}></div></div></div>
+                  <div className="skill-card"><div className="skill-card-top"><i className="fa-solid fa-cart-shopping"></i><span>WooCommerce</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"75%"}}></div></div></div>
+                  <div className="skill-card"><div className="skill-card-top"><i className="fa-brands fa-git-alt"></i><span>Git &amp; GitHub</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"85%"}}></div></div></div>
+                  <div className="skill-card"><div className="skill-card-top"><i className="fa-brands fa-figma"></i><span>Figma</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"70%"}}></div></div></div>
+                  <div className="skill-card"><div className="skill-card-top"><i className="fa-solid fa-cloud-arrow-up"></i><span>Vercel &amp; Netlify</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"80%"}}></div></div></div>
+                  <div className="skill-card"><div className="skill-card-top"><i className="fa-solid fa-magnifying-glass-chart"></i><span>SEO</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"75%"}}></div></div></div>
                 </div>
               </div>
               <div className="skill-group">
-                <p className="group-label">"ai-assisted workflow":</p>
+                <p className="group-label">"ai &amp; automation":</p>
                 <div className="skill-grid">
-                  <div className="skill-card"><div className="skill-card-top"><i className="fa-solid fa-i-cursor"></i><span>Cursor</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"80%"}}></div></div></div>
-                  <div className="skill-card"><div className="skill-card-top"><i className="fa-solid fa-meteor"></i><span>Antigravity</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"70%"}}></div></div></div>
+                  <div className="skill-card"><div className="skill-card-top"><i className="fa-solid fa-i-cursor"></i><span>Cursor</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"85%"}}></div></div></div>
+                  <div className="skill-card"><div className="skill-card-top"><i className="fa-solid fa-meteor"></i><span>Antigravity</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"80%"}}></div></div></div>
                   <div className="skill-card"><div className="skill-card-top"><i className="fa-solid fa-robot"></i><span>Claude</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"85%"}}></div></div></div>
-                  <div className="skill-card"><div className="skill-card-top"><i className="fa-brands fa-github"></i><span>Copilot</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"75%"}}></div></div></div>
+                  <div className="skill-card"><div className="skill-card-top"><i className="fa-brands fa-github"></i><span>Copilot</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"80%"}}></div></div></div>
                   <div className="skill-card"><div className="skill-card-top"><i className="fa-solid fa-comment-dots"></i><span>Prompt Engineering</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"85%"}}></div></div></div>
+                  <div className="skill-card"><div className="skill-card-top"><i className="fa-solid fa-gears"></i><span>AI Agents &amp; Workflows</span></div><div className="skill-meter"><div className="skill-meter-fill" style={{width:"75%"}}></div></div></div>
                 </div>
               </div>
             </div>
           </div>
-          <p className="skills-note"><strong>Note:</strong> these percentages reflect comfort level, not certification — I'm actively leveling all of these up.</p>
-          <p className="skills-note"><strong>Yes, I use AI tools daily</strong> — knowing <em>how</em> to direct them is a skill on its own. I still read, understand and own every line that ships.</p>
+          <p className="skills-note"><strong>Note:</strong> these percentages reflect hands-on comfort in production — I ship, debug, and own every feature end to end.</p>
+          <p className="skills-note"><strong>AI-native engineering:</strong> using Cursor, Antigravity, and Claude lets me move fast on boilerplate while keeping architecture, performance, and security clean.</p>
         </div>
       </section>
 
@@ -202,15 +214,14 @@ export default async function HomePage() {
         <div className="wrap">
           <p className="section-tag">~/portfolio/services</p>
           <h2>What I Can Build For You</h2>
-          <p className="process-lead">Whether it's a full product or one stubborn feature, here's where I'm most useful.</p>
+          <p className="process-lead">Whether you need a reliable remote engineer on your team or a complete product shipped from scratch.</p>
           <div className="services-grid">
-            <div className="service-card"><div className="service-icon"><i className="fa-solid fa-layer-group"></i></div><h3>Full-Stack Web Apps</h3><p>End-to-end builds — React front end, Node.js/Express API, and a database that doesn't fall over.</p></div>
-            <div className="service-card"><div className="service-icon"><i className="fa-solid fa-bolt supabase-ic"></i></div><h3>Supabase Backends</h3><p>Auth, Postgres, real-time subscriptions and storage — shipped fast without hand-rolling your own backend.</p></div>
-            <div className="service-card"><div className="service-icon"><i className="fa-solid fa-plug"></i></div><h3>APIs &amp; Integrations</h3><p>REST APIs, third-party integrations, and clean data models that make the front end's job easy.</p></div>
-            <div className="service-card"><div className="service-icon"><i className="fa-solid fa-mobile-screen-button"></i></div><h3>Responsive UI/UX</h3><p>Interfaces that hold up on any screen size — accessible, fast, and built with intent, not templates.</p></div>
-            <div className="service-card"><div className="service-icon"><i className="fa-brands fa-react"></i></div><h3>React Native Apps</h3><p>Cross-platform mobile builds sharing logic with the web app where it makes sense.</p></div>
-            <div className="service-card"><div className="service-icon"><i className="fa-solid fa-wand-magic-sparkles"></i></div><h3>AI-Accelerated Delivery</h3><p>I use tools like Cursor, Antigravity and Claude to move faster on boilerplate — so more time goes into the parts that actually need a human.</p></div>
-            <div className="service-card"><div className="service-icon"><i className="fa-solid fa-comment-dots"></i></div><h3>Prompt Engineering</h3><p>Designing effective prompts and AI workflows — for coding assistants, chatbots, and content or automation pipelines that actually deliver reliable results.</p></div>
+            <div className="service-card"><div className="service-icon"><i className="fa-brands fa-react"></i></div><h3>Mobile Apps (React Native)</h3><p>Cross-platform iOS &amp; Android apps with smooth navigation, reusable UI components, API integration, and Expo/EAS deployment.</p></div>
+            <div className="service-card"><div className="service-icon"><i className="fa-solid fa-layer-group"></i></div><h3>Full-Stack Web Apps</h3><p>Fast Next.js &amp; React applications wired to Node.js/Express APIs, MongoDB, or Supabase — built to scale cleanly.</p></div>
+            <div className="service-card"><div className="service-icon"><i className="fa-solid fa-bolt supabase-ic"></i></div><h3>APIs, Auth &amp; Backends</h3><p>REST APIs, Supabase/Firebase auth, database modeling, real-time features, and third-party integrations done right.</p></div>
+            <div className="service-card"><div className="service-icon"><i className="fa-solid fa-cart-shopping"></i></div><h3>Shopify &amp; WordPress</h3><p>Conversion-focused Shopify storefronts, WooCommerce setups, and custom WordPress sites optimized for speed and SEO.</p></div>
+            <div className="service-card"><div className="service-icon"><i className="fa-solid fa-mobile-screen-button"></i></div><h3>Responsive UI/UX</h3><p>Pixel-accurate interfaces that feel crisp and fast on every screen size — mobile-first, accessible, and built from scratch.</p></div>
+            <div className="service-card"><div className="service-icon"><i className="fa-solid fa-wand-magic-sparkles"></i></div><h3>AI Integrations &amp; Automation</h3><p>Custom AI workflows, LLM integrations, chatbots, and automation pipelines that save real time and deliver reliable output.</p></div>
           </div>
         </div>
       </section>
@@ -218,11 +229,14 @@ export default async function HomePage() {
       <section id="projects" className="projects reveal">
         <div className="wrap">
           <p className="section-tag">~/portfolio/projects</p>
-          <h2>Projects</h2>
+          <h2>Featured Work</h2>
+          <p className="process-lead">Live client deployments and full-stack builds shipped to production.</p>
           <div className="project-container">
             {projects.map((p) => (
               <div className="project tilt-card" key={p.id}>
-                <div className="project-banner project-banner-img"><img src={p.image} alt={p.title} loading="lazy" /></div>
+                <div className={`project-banner project-banner-img${p.image ? "" : " img-fallback"}`}>
+                  {p.image ? <img src={p.image} alt={p.title} loading="lazy" /> : null}
+                </div>
                 <div className="project-body">
                   <h3>{p.title}</h3>
                   <p>{p.description}</p>
@@ -239,8 +253,9 @@ export default async function HomePage() {
               </div>
             ))}
           </div>
-          <div style={{textAlign:"center", marginTop:"36px"}}>
+          <div className="projects-cta-row">
             <a href="/projects" className="btn btn-ghost magnetic">$ view all client work ({allProjects.length}+)</a>
+            <a href="#contact" className="btn btn-primary magnetic">$ start a project</a>
           </div>
         </div>
       </section>
@@ -249,38 +264,38 @@ export default async function HomePage() {
         <div className="wrap">
           <p className="section-tag">~/portfolio/journey</p>
           <h2>Journey So Far</h2>
-          <p className="process-lead">Still early, still climbing — here's the trajectory.</p>
+          <p className="process-lead">From CS fundamentals at SZABIST to shipping live mobile &amp; web products.</p>
           <div className="timeline">
             <div className="timeline-item">
               <div className="timeline-dot"></div>
               <div className="timeline-content">
-                <p className="timeline-date">Year 1</p>
-                <h3>Started Computer Science</h3>
-                <p>Picked up the fundamentals — logic, data structures, and the first "hello world" that didn't feel small anymore.</p>
+                <p className="timeline-date">2023 · Foundation</p>
+                <h3>Started BSCS @ SZABIST University</h3>
+                <p>Built a strong foundation in OOP, Data Structures, DBMS, Software Engineering, and responsive front-end development.</p>
               </div>
             </div>
             <div className="timeline-item">
               <div className="timeline-dot"></div>
               <div className="timeline-content">
-                <p className="timeline-date">Year 2</p>
-                <h3>Went Full-Stack</h3>
-                <p>Moved past static pages into React, Node.js and MongoDB — started shipping small apps end to end.</p>
+                <p className="timeline-date">2024 – 2025 · Industry &amp; Freelance</p>
+                <h3>Internships &amp; Real Client Launches</h3>
+                <p>Shipped live WordPress, Shopify, and MERN/Next.js builds for international clients alongside internships at Morosoft Technologies and HA Technologies.</p>
               </div>
             </div>
             <div className="timeline-item">
               <div className="timeline-dot"></div>
               <div className="timeline-content">
-                <p className="timeline-date">Now</p>
-                <h3>Building Mobile Apps</h3>
-                <p>Currently working on app development with React Native — turning web-dev fundamentals into real mobile apps, alongside deepening React patterns, REST API design, and Supabase.</p>
+                <p className="timeline-date">Now · Production</p>
+                <h3>Software Engineer @ Gitrex Technologies</h3>
+                <p>Developing and maintaining cross-platform iOS &amp; Android apps with React Native while building full-stack Next.js, Node.js, and Supabase systems.</p>
               </div>
             </div>
             <div className="timeline-item timeline-future">
               <div className="timeline-dot"></div>
               <div className="timeline-content">
-                <p className="timeline-date">Next</p>
-                <h3>Open For Projects</h3>
-                <p>Wrapping up my degree and open for freelance projects, contract work, and collaborations where I can build something real for someone.</p>
+                <p className="timeline-date">Next · Collaborations</p>
+                <h3>Remote Roles &amp; Product Builds</h3>
+                <p>Available for remote software engineering roles, ongoing product retainers, and freelance builds where reliability and clean execution matter.</p>
               </div>
             </div>
           </div>
@@ -347,20 +362,20 @@ export default async function HomePage() {
           <h2>Frequently Asked</h2>
           <div className="faq-list">
             <div className="faq-item">
-              <button className="faq-question"><span>Are you available for freelance work?</span><i className="fa-solid fa-chevron-down"></i></button>
-              <div className="faq-answer"><p>Yes — I'm graduating soon and actively taking on freelance projects, on Upwork, Fiverr, and directly. Check the status badge in the contact section below.</p></div>
+              <button className="faq-question"><span>Are you available for remote roles or freelance projects?</span><i className="fa-solid fa-chevron-down"></i></button>
+              <div className="faq-answer"><p>Yes — I'm working as a Software Engineer while completing my final-year BSCS at SZABIST, and I'm open to remote engineering roles, contract builds, and freelance projects via Upwork, Fiverr, or directly.</p></div>
             </div>
             <div className="faq-item">
-              <button className="faq-question"><span>What's your usual turnaround time?</span><i className="fa-solid fa-chevron-down"></i></button>
-              <div className="faq-answer"><p>Depends on scope — small features can land in days, full builds take longer. I'll give you a realistic estimate after a quick call about what you need.</p></div>
+              <button className="faq-question"><span>Do you build both mobile apps and full-stack web apps?</span><i className="fa-solid fa-chevron-down"></i></button>
+              <div className="faq-answer"><p>Yes. I build cross-platform iOS &amp; Android apps using React Native and Expo, as well as full-stack web apps using Next.js, React, Node.js, Express, MongoDB, Supabase, and Firebase — plus Shopify &amp; WordPress storefronts.</p></div>
             </div>
             <div className="faq-item">
-              <button className="faq-question"><span>Do you work with Supabase or only MongoDB?</span><i className="fa-solid fa-chevron-down"></i></button>
-              <div className="faq-answer"><p>Both. MongoDB for flexible document-style data, Supabase when I want Postgres, auth and real-time out of the box without standing up my own backend.</p></div>
+              <button className="faq-question"><span>What's your usual turnaround time &amp; communication style?</span><i className="fa-solid fa-chevron-down"></i></button>
+              <div className="faq-answer"><p>Clear milestones, regular demos, and fast replies (typically within 24 hours, UTC+5). Small features ship in days, full MVPs in weeks with realistic timelines agreed up front.</p></div>
             </div>
             <div className="faq-item">
-              <button className="faq-question"><span>Do you use AI tools like Cursor or Antigravity?</span><i className="fa-solid fa-chevron-down"></i></button>
-              <div className="faq-answer"><p>Yes, daily — for scaffolding and boilerplate. Every line that ships is something I've read, tested and understand. AI speeds up the typing, not the thinking.</p></div>
+              <button className="faq-question"><span>How do you use AI tools in your development workflow?</span><i className="fa-solid fa-chevron-down"></i></button>
+              <div className="faq-answer"><p>I use Cursor, Antigravity, and Claude daily to speed up scaffolding while personally owning architecture, edge cases, and code quality. I also build AI agents and workflow automations for client products.</p></div>
             </div>
           </div>
         </div>
@@ -371,7 +386,7 @@ export default async function HomePage() {
           <p className="section-tag">~/portfolio/contact</p>
           <h2>Let's Build Something</h2>
           <p className="process-lead">
-            <span className="status-dot"></span> Graduating soon and open for freelance projects &amp; collaborations — I usually reply within 24 hours.
+            <span className="status-dot"></span> Open for remote software engineering roles, freelance projects &amp; collaborations — I usually reply within 24 hours.
           </p>
           <div className="contact-grid">
             <div className="info-card">
@@ -388,6 +403,11 @@ export default async function HomePage() {
                   </span>
                   <button className="copy-btn" data-copy="hirtikkumar001288@gmail.com">copy</button>
                 </div>
+                <a className="info-row" href="https://wa.me/923353825584" target="_blank" rel="noopener">
+                  <span className="info-icon icon-whatsapp"><i className="fa-brands fa-whatsapp"></i></span>
+                  <span className="info-text"><strong>WhatsApp</strong><span>+92 335 3825584 — quick chat</span></span>
+                  <i className="fa-solid fa-arrow-up-right-from-square info-arrow"></i>
+                </a>
                 <a className="info-row" href="https://github.com/hirtik306" target="_blank" rel="noopener">
                   <span className="info-icon icon-github"><i className="fa-brands fa-github"></i></span>
                   <span className="info-text"><strong>GitHub</strong><span>github.com/hirtik306</span></span>

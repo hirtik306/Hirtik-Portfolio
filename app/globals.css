@@ -536,8 +536,10 @@ nav{
   border: 1px solid var(--border);
   animation: iconFloat 4.5s ease-in-out infinite;
 }
-.fi-html{ top: 10%; left: 6%; color: #f16529; box-shadow: 0 0 26px rgba(241,101,41,0.35); animation-delay: 0s; }
-.fi-css{ top: 8%; right: 8%; color: #2965f1; box-shadow: 0 0 26px rgba(41,101,241,0.35); animation-delay: 0.6s; }
+.fi-html,
+.fi-react{ top: 10%; left: 6%; color: #61dafb; box-shadow: 0 0 26px rgba(97,218,251,0.35); animation-delay: 0s; }
+.fi-css,
+.fi-mobile{ top: 8%; right: 8%; color: var(--violet); box-shadow: 0 0 26px rgba(182,168,252,0.35); animation-delay: 0.6s; }
 .fi-js{ top: 42%; left: 3%; color: #f0db4f; box-shadow: 0 0 26px rgba(240,219,79,0.3); animation-delay: 1.2s; }
 .fi-git{ top: 40%; right: 4%; color: #f34f29; box-shadow: 0 0 26px rgba(243,79,41,0.35); animation-delay: 1.8s; }
 .fi-node{ bottom: 24%; left: 5%; color: #83cd29; box-shadow: 0 0 26px rgba(131,205,41,0.35); animation-delay: 2.4s; }
@@ -839,7 +841,27 @@ nav{
   overflow: hidden;
 }
 
-.project-banner-img{ padding: 0; }
+.project-banner-img{ padding: 0; background: var(--surface-2); }
+.project-banner-img.img-fallback{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.project-banner-img.img-fallback img{ display: none; }
+.project-banner-img.img-fallback::after{
+  content: "\f0c1";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-size: 32px;
+  color: var(--text-faint);
+}
+.projects-cta-row{
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 38px;
+}
 .project-banner-img img{
   width: 100%;
   height: 100%;
@@ -1476,7 +1498,7 @@ body.cursor-ready .cursor-ring{
 
 .services-grid{
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
 
@@ -2140,6 +2162,7 @@ body.cursor-ready .cursor-ring{
 
 /* Info rows on contact card — colorful icon backgrounds */
 .icon-email{ background: linear-gradient(135deg, rgba(94,234,212,0.25), rgba(94,234,212,0.08)); color: var(--teal); }
+.icon-whatsapp{ background: linear-gradient(135deg, rgba(37,211,102,0.25), rgba(37,211,102,0.08)); color: #25d366; }
 .icon-github{ background: linear-gradient(135deg, rgba(178,168,252,0.25), rgba(178,168,252,0.08)); color: var(--violet); }
 .icon-linkedin{ background: linear-gradient(135deg, rgba(124,200,255,0.25), rgba(124,200,255,0.08)); color: #7cc8ff; }
 .icon-upwork{ background: linear-gradient(135deg, rgba(142,224,142,0.25), rgba(142,224,142,0.08)); color: var(--green); }
@@ -2348,6 +2371,9 @@ body.cursor-ready .cursor-ring{
 
 @media (max-width: 900px){
   .exp-row{ gap: 32px; }
+  .services-grid{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 860px){

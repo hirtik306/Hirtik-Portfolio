@@ -29,12 +29,34 @@ export async function POST(req) {
   if (!supabaseAdmin) {
     return NextResponse.json({ ok: false, error: "Supabase not configured" }, { status: 500 });
   }
-  const body = await req.json();
-  const { title, description, features, tech, image, url, sort_order } = body;
+
+  let body;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ ok: false, error: "Invalid JSON payload" }, { status: 400 });
+  }
+
+  const { title, category, description, features, tech, image, url, sort_order } = body;
+  if (!title || !description || !url) {
+    return NextResponse.json({ ok: false, error: "title, description, and url are required" }, { status: 400 });
+  }
+
+  const allowedCategories = new Set(["webdev", "wp", "shopify"]);
+  const safeCategory = allowedCategories.has(category) ? category : "webdev";
 
   const { data, error } = await supabaseAdmin
     .from("projects")
-    .insert([{ title, description, features, tech, image, url, sort_order: sort_order || 0 }])
+    .insert([{
+      title: String(title).trim(),
+      category: safeCategory,
+      description: String(description).trim(),
+      features: Array.isArray(features) ? features : [],
+      tech: Array.isArray(tech) ? tech : [],
+      image: image ? String(image).trim() : "",
+      url: String(url).trim(),
+      sort_order: Number.isFinite(Number(sort_order)) ? Number(sort_order) : 0,
+    }])
     .select();
 
   if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 500 });

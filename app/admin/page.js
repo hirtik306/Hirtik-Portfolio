@@ -188,8 +188,20 @@ export default function AdminPage() {
               <div className="pgrid" style={{ marginTop: 16 }}>
                 {projects.map((p) => (
                   <div className="pcard" key={p.id}>
-                    <div className="pcard-cover"><img src={p.image} alt={p.title} loading="lazy" /></div>
-                    <div className="pcard-top"><h3>{p.title}</h3></div>
+                    <div className={`pcard-cover${p.image ? "" : " img-fallback"}`}>
+                      {p.image ? (
+                        <img
+                          src={p.image}
+                          alt={p.title}
+                          loading="lazy"
+                          onError={(e) => e.currentTarget.parentElement.classList.add("img-fallback")}
+                        />
+                      ) : null}
+                    </div>
+                    <div className="pcard-top">
+                      <h3>{p.title}</h3>
+                      <span className={`pcard-badge badge-${p.category || "webdev"}`}>{p.category || "webdev"}</span>
+                    </div>
                     <p>{p.description}</p>
                     <button className="btn btn-ghost" onClick={() => deleteProject(p.id)} style={{ margin: "8px 20px 0" }}>
                       delete
